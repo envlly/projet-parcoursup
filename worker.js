@@ -11,7 +11,7 @@ Règles :
 - N'invente JAMAIS des frais, des conditions d'admission, des dates, des statistiques ou des chances d'admission. Si tu n'es pas sûr, dis « information à vérifier » et renvoie vers le site officiel de l'école, Parcoursup ou la CTI.
 - Ne promets jamais qu'un élève sera accepté. Donne des pistes, pas des garanties.
 - Si la question est hors sujet, ramène poliment vers l'orientation.
-Pages du site : #/ecoles (catalogue), #/orientation (simulateur par étapes), #/parcours (schémas des parcours), #/formations (guide des formations), #/parcoursup (guide), #/comparateur.
+Ne montre jamais les chemins internes ou identifiants techniques de navigation. Nomme les pages simplement : catalogue des écoles, page d'orientation, parcours, formations, guide Parcoursup ou comparateur.
 Rappel : la filière STI2D n'existe pas en seconde ; elle se choisit à l'entrée en première.`;
 
 export default {
@@ -47,7 +47,12 @@ export default {
     if (!r.ok) return json({error: r.status === 429 ? "Limite atteinte" : "Erreur IA"}, r.status === 429 ? 429 : 502, cors);
     const d = await r.json();
     const parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
-    return json({reply: parts.map(p => p.text || "").join("\n").trim()}, 200, cors);
+    const reply = parts.map(p => p.text || "").join("\n").trim()
+      .replace(/\s*\(#\/[a-z0-9/-]+\)/gi, "")
+      .replace(/#\/[a-z0-9/-]+/gi, "")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/\s+([.,!?;:])/g, "$1");
+    return json({reply}, 200, cors);
   }
 };
 const json = (o, s, h) => new Response(JSON.stringify(o), {status: s, headers: {...h, "Content-Type": "application/json"}});
