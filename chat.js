@@ -1,4 +1,4 @@
-/* ===== Assistant Cap Ingé (bas à droite) =====
+/* ===== Gemini API AI (bas à droite) =====
    Mode 1 (par défaut) : fonctionne seul, il répond à partir des données du site (data.js).
    Mode 2 (IA générative) : renseigne AI_ENDPOINT avec l'adresse de TON serveur, qui appelle l'API Claude.
    Ne mets JAMAIS de clé API dans ce fichier : tout visiteur pourrait la lire. */
@@ -48,7 +48,7 @@ const AI_ENDPOINT = "https://orientation-ia.pinkymoodle.workers.dev";   // colle
   const box = document.createElement('div');
   box.id = 'chat';
   box.innerHTML = `<button id="chatBtn" aria-expanded="false" aria-controls="chatWin" aria-label="Ouvrir l'assistant">💬</button>
-  <section id="chatWin" hidden aria-label="Assistant Cap Ingé"><header>Assistant Cap Ingé<button id="chatX" aria-label="Fermer">✕</button></header>
+  <section id="chatWin" hidden aria-label="Gemini API AI"><header>Gemini API AI<button id="chatX" aria-label="Fermer">✕</button></header>
   <div id="chatLog" aria-live="polite"></div>
   <div id="chatChips"></div>
   <form id="chatForm"><input id="chatIn" placeholder="Pose ta question…" aria-label="Ta question" autocomplete="off"><button class="btn btn-p">Envoyer</button></form></section>`;
