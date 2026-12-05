@@ -11,6 +11,7 @@ const doms = s => s.domains.map(d => `<span class="badge">${DOMAINS[d]}</span>`)
 const ctiTxt = s => s.cti === 'y' ? 'Diplôme d\'ingénieur habilité ' + tip('CTI') + ' (à confirmer sur le site CTI)' : '<span class="verify">Habilitation CTI non confirmée — ne pas la supposer</span>';
 const flow = steps => `<div class="flow">${steps.map(x => `<span class="s">${x}</span>`).join('<i>→</i>')}</div>`;
 const pathFlow = (p, bac) => flow(['Bac ' + bac, ...p]);
+const normalizeSearch = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 function card(s) {
   return `<article class="card"><div class="ini">${initials(s.name)}</div><h3>${s.name}</h3><p>${status(s)}<span class="badge">${s.city.split(',')[0]}</span></p><p>${doms(s)}</p>
@@ -145,6 +146,39 @@ document.addEventListener('click', e => {
   if (compare.includes(id)) compare = compare.filter(x => x !== id); else if (compare.length < 3) compare.push(id); else return alert('3 écoles maximum.');
   sessionStorage.setItem('cmp', JSON.stringify(compare)); $('#cmpCount').textContent = compare.length; b.textContent = compare.includes(id) ? 'Retirer' : 'Comparer';
 });
-$('#gsearch').addEventListener('keydown', e => { if (e.key === 'Enter') location.hash = '#/ecoles?q=' + encodeURIComponent(e.target.value); });
+const gsearch = $('#gsearch'), searchSuggestions = $('#searchSuggestions');
+const closeSuggestions = () => {
+  searchSuggestions.hidden = true;
+  gsearch.setAttribute('aria-expanded', 'false');
+};
+const updateSuggestions = () => {
+  const terms = normalizeSearch(gsearch.value).split(/\s+/).filter(Boolean);
+  if (!terms.length) { closeSuggestions(); return; }
+  const matches = SCHOOLS.filter(s => {
+    const text = normalizeSearch([s.name, s.city, ...s.domains.map(d => DOMAINS[d])].join(' '));
+    return terms.every(term => text.includes(term));
+  });
+  searchSuggestions.innerHTML = matches.length
+    ? matches.slice(0, 6).map(s => `<a class="search-result" role="option" href="#/ecole/${s.id}"><strong>${s.name}</strong><span>${s.city}</span></a>`).join('') +
+      (matches.length > 6 ? `<a class="search-more" href="#/ecoles?q=${encodeURIComponent(gsearch.value.trim())}">Afficher les ${matches.length} résultats</a>` : '')
+    : '<p class="search-empty" role="option">Aucune école trouvée</p>';
+  searchSuggestions.hidden = false;
+  gsearch.setAttribute('aria-expanded', 'true');
+};
+gsearch.addEventListener('input', updateSuggestions);
+gsearch.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSuggestions();
+  if (e.key === 'ArrowDown' && !searchSuggestions.hidden) {
+    const first = searchSuggestions.querySelector('.search-result');
+    if (first) { e.preventDefault(); first.focus(); }
+  }
+  if (e.key === 'Enter' && gsearch.value.trim()) {
+    e.preventDefault();
+    closeSuggestions();
+    location.hash = '#/ecoles?q=' + encodeURIComponent(gsearch.value.trim());
+  }
+});
+searchSuggestions.addEventListener('click', e => { if (e.target.closest('a')) closeSuggestions(); });
+document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) closeSuggestions(); });
 $('.burger').addEventListener('click', e => { const o = $('#menu').classList.toggle('open'); e.target.setAttribute('aria-expanded', o); });
 window.addEventListener('hashchange', route); route();

@@ -7,13 +7,16 @@
 <meta name="description" content="Trouvez l'école d'ingénieurs adaptée à votre profil de bac et comprenez Parcoursup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=search-wide-1">
+<link rel="stylesheet" href="style.css?v=live-search-1">
 </head>
 <body>
 <header class="nav">
   <a href="#/" class="brand"><span class="logo">⚙</span> Cap Ingé</a>
   <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
-  <input id="gsearch" type="search" placeholder="Rechercher une école…" aria-label="Rechercher une école">
+  <div class="search-wrap">
+    <input id="gsearch" type="search" placeholder="Rechercher une école…" aria-label="Rechercher une école" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false" autocomplete="off">
+    <div id="searchSuggestions" class="search-suggestions" role="listbox" aria-label="Suggestions d'écoles" hidden></div>
+  </div>
   <nav id="menu">
     <a href="#/">Accueil</a><a href="#/ecoles">Les écoles</a><a href="#/orientation">Mon orientation</a><a href="#/parcours">Les parcours</a><a href="#/formations">Guide des formations</a><a href="#/parcoursup">Parcoursup</a><a href="#/comparateur">Comparer <span id="cmpCount" class="pill">0</span></a>
   </nav>
