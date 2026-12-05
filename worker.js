@@ -1,10 +1,10 @@
-/* ===== Serveur IA de Cap Ingé (Cloudflare Worker) =====
+/* ===== Serveur IA de Alicia Ingé (Cloudflare Worker) =====
    Rôle : recevoir les questions du site, appeler l'API Gemini (Gemini, offre gratuite) avec TA clé (gardée secrète ici), renvoyer {reply}.
    La clé n'est JAMAIS dans le site : elle est stockée dans le secret GEMINI_API_KEY du Worker. */
 const ALLOWED = ["https://envlly.github.io", "http://127.0.0.1:5500", "http://localhost:5500"]; // sites autorisés
 const MODEL = "gemini-3.5-flash-lite"; // modèle gratuit léger. Les noms changent : vérifie dans Google AI Studio (page Rate limits)
 
-const SYSTEM = `Tu es l'assistant du site Cap Ingé, qui aide des lycéens français à devenir ingénieur après le bac.
+const SYSTEM = `Tu es l'assistant du site Alicia Ingé, qui aide des lycéens français à devenir ingénieur après le bac.
 Règles :
 - Réponds en français, avec des phrases courtes et simples, en 5 phrases maximum. Explique tout sigle (BUT, BTS, CPGE, prépa TSI, CTI...).
 - Sujets : écoles d'ingénieurs françaises, parcours après le bac (prépa, BUT, BTS, licence, bachelor, école post-bac), Parcoursup, STI2D et bac général, et l'utilisation du site.

@@ -1,4 +1,4 @@
-/* ===== Cap Ingé v2 – routeur par hash, aucune dépendance ===== */
+/* ===== Alicia Ingé v2 – routeur par hash, aucune dépendance ===== */
 const $ = (s, r = document) => r.querySelector(s), app = $('#app');
 const VERIFY = '<span class="verify">Information à vérifier</span>';
 const tip = t => `<abbr class="tip" tabindex="0" data-tip="${GLOS[t] || ''}">${t}</abbr>`;
