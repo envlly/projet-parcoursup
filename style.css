@@ -10,7 +10,7 @@ main{max-width:1100px;margin:auto;padding:28px 20px 70px;animation:in .3s ease}@
 .brand{font:800 1.25rem 'Bricolage Grotesque';color:var(--navy);text-decoration:none;display:flex;gap:8px;align-items:center}
 .logo{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center}
 nav{display:flex;gap:2px;margin-left:auto}nav a{color:var(--ink);text-decoration:none;padding:7px 11px;border-radius:10px;font-weight:500;font-size:.93rem}
-nav a:hover,nav a.on{background:var(--soft);color:var(--navy)}.nav input{width:170px;padding:8px 12px}
+nav a:hover,nav a.on{background:var(--soft);color:var(--navy)}.nav input{width:240px;flex:0 0 240px;padding:8px 12px}
 .pill{background:var(--blue);color:#fff;border-radius:99px;padding:0 7px;font-size:.75rem}.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;margin-left:auto}
 @media(max-width:940px){.burger{display:block}.nav input{display:none}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--card);padding:12px;border-bottom:1px solid var(--line)}nav.open{display:flex}}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:36px 0}.hero p{font-size:1.15rem;color:var(--mut);max-width:50ch}
