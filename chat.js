@@ -48,7 +48,7 @@ const AI_ENDPOINT = "https://orientation-ia.pinkymoodle.workers.dev";   // colle
   const box = document.createElement('div');
   box.id = 'chat';
   box.innerHTML = `<button id="chatBtn" aria-expanded="false" aria-controls="chatWin" aria-label="Ouvrir l'assistant">💬</button>
-  <section id="chatWin" hidden aria-label="Gemini API AI"><header>Gemini API AI<button id="chatX" aria-label="Fermer">✕</button></header>
+  <section id="chatWin" hidden aria-label="Alicia"><header><span class="chat-title">Alicia <span class="chat-heart" aria-hidden="true">♥</span></span><button id="chatX" aria-label="Fermer">✕</button></header>
   <div id="chatLog" aria-live="polite"></div>
   <div id="chatChips"></div>
   <form id="chatForm"><input id="chatIn" placeholder="Pose ta question…" aria-label="Ta question" autocomplete="off"><button class="btn btn-p">Envoyer</button></form></section>`;
